@@ -37,10 +37,8 @@
 
     <uses-permission android:name="android.permission.TRANSMIT_IR" />
 
-
     <uses-permission android:name="rikka.shizuku.permission.API_V23" />
     <uses-permission android:name="moe.shizuku.privileged.api.permission.BIND_SHIZUKU_SERVICE" />
-
 
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
@@ -51,8 +49,7 @@
         </intent>
         <provider android:authorities="moe.shizuku.privileged.api" />
     </queries>
-
-
+    
     <uses-feature android:name="android.hardware.consumerir" android:required="false" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
@@ -78,8 +75,10 @@
         android:extractNativeLibs="true"
         android:theme="@style/Theme.Dolphy"
         tools:replace="android:extractNativeLibs">
+        
         <meta-data android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
             android:value="com.droid.dolphy.tvcast.DolphyCastOptionsProvider" />
+            
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -96,7 +95,6 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
-
             <intent-filter>
                 <action android:name="android.nfc.action.TECH_DISCOVERED" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -104,8 +102,7 @@
             <meta-data
                 android:name="android.nfc.action.TECH_DISCOVERED"
                 android:resource="@xml/nfc_tech_filter" />
-
-
+                
             <intent-filter>
                 <action android:name="android.nfc.action.NDEF_DISCOVERED" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -137,20 +134,20 @@
                 <data android:mimeType="application/vnd.wfa.wsc" />
             </intent-filter>
 
-
+            <!-- Убрал привязку к .dolphyplugin, чтобы не было конфликтов с оригиналом -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" android:host="*" />
                 <data android:mimeType="*/*" />
-                <data android:pathPattern=".*\\.dolphyplugin" />
+                <data android:pathPattern=".*\\.akul4plugin" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="file" android:sspPattern=".*\\.dolphyplugin" />
+                <data android:scheme="file" android:sspPattern=".*\\.akul4plugin" />
                 <data android:mimeType="*/*" />
             </intent-filter>
             <intent-filter>
@@ -159,7 +156,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" />
                 <data android:scheme="file" />
-                <data android:mimeType="application/x-dolphy-plugin" />
+                <data android:mimeType="application/x-akul4-plugin" />
             </intent-filter>
         </activity>
 
@@ -188,7 +185,7 @@
             android:foregroundServiceType="connectedDevice"
             android:exported="false"
             android:stopWithTask="false" />
-
+            
         <service
             android:name=".bluetooth.audio.BluetoothStressService"
             android:exported="false"
@@ -200,16 +197,17 @@
             android:foregroundServiceType="dataSync"
             android:stopWithTask="false" />
 
+        <!-- Заменил com.droid.dolphy на com.akul4.app в action виджетов -->
         <receiver
             android:name=".BleSpamWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_IOS" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_SAMSUNG" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_ANDROID" />
-                <action android:name="com.droid.dolphy.action.TOGGLE_WINDOWS" />
-                <action android:name="com.droid.dolphy.action.BLE_STOP_ALL" />
+                <action android:name="com.akul4.app.action.TOGGLE_IOS" />
+                <action android:name="com.akul4.app.action.TOGGLE_SAMSUNG" />
+                <action android:name="com.akul4.app.action.TOGGLE_ANDROID" />
+                <action android:name="com.akul4.app.action.TOGGLE_WINDOWS" />
+                <action android:name="com.akul4.app.action.BLE_STOP_ALL" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
@@ -221,16 +219,16 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_UP" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_DOWN" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_LEFT" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_RIGHT" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_OK" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BACK" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_IOS" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_SAMSUNG" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_ANDROID" />
-                <action android:name="com.droid.dolphy.action.FLIPPER_WIDGET_BLE_WINDOWS" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_UP" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_DOWN" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_LEFT" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_RIGHT" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_OK" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_BACK" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_BLE_IOS" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_BLE_SAMSUNG" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_BLE_ANDROID" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_BLE_WINDOWS" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
