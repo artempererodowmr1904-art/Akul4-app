@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Экран чата -->
-    <string name="chat_status_connected">Подключено</string>
-    <string name="chat_status_scanning">Поиск…</string>
-    <string name="chat_status_offline">Не в сети</string>
-    <string name="chat_empty_title">Пока нет сообщений</string>
-    <string name="chat_empty_hint">Поздоровайтесь с пользователем Dolphy рядом — новые сообщения появятся здесь.</string>
     <!-- Экраны управления плагинами -->
     <string name="pmanager_import_plugin">Импортировать плагин</string>
     <string name="pmanager_plugin_store">Магазин плагинов</string>
     <string name="pabout_section_minimal">Минимальный плагин</string>
     <string name="pabout_section_full_access">Полный доступ</string>
     <string name="pabout_title_root">Android, Root и Shizuku</string>
-    <string name="pabout_body_root">api.getContext(), api.getApplicationContext(), api.getClassLoader(), api.getAndroid() и api.getDevice() возвращают реальные Java-объекты Dolphy. Команды доступны через api.shellExec(), api.rootExec(), api.shizukuExec() и api.smartExec().</string>
+    <string name="pabout_body_root">api.getContext(), api.getApplicationContext(), api.getClassLoader(), api.getAndroid() и api.getDevice() возвращают реальные Java-объекты Akul4. Команды доступны через api.shellExec(), api.rootExec(), api.shizukuExec() и api.smartExec().</string>
     <string name="pabout_section_radio">Радиоинтерфейсы</string>
     <string name="pabout_title_bluetooth">Bluetooth и BLE</string>
     <string name="pabout_body_bluetooth">Через api.getAndroid() доступны advertising, GATT client/server, RFCOMM, bonding и сведения об адаптере. api.getDevice() предоставляет BLE scan, возможности оборудования и системные операции.</string>
@@ -25,15 +19,15 @@
     <string name="pabout_body_hook_modes">replace заменяет экран, overlay рисует свободный слой поверх него, top и bottom добавляют Material 3-панель, fab добавляет компактное плавающее действие. Маски маршрутов поддерживают *, например ir_* или other/*.</string>
     <string name="pabout_section_state">Состояние и настройки</string>
     <string name="pabout_title_trusted">Доверенная модель</string>
-    <string name="pabout_body_trusted">Python-плагин выполняется внутри процесса Dolphy и может получить разрешения приложения, внутренние данные, Root и Shizuku. Устанавливайте только код, который вы прочитали или которому полностью доверяете.</string>
-    <string name="psafe_clipboard_label">Лог сбоя плагина Dolphy</string>
+    <string name="pabout_body_trusted">Python-плагин выполняется внутри процесса Akul4 и может получить разрешения приложения, внутренние данные, Root и Shizuku. Устанавливайте только код, который вы прочитали или которому полностью доверяете.</string>
+    <string name="psafe_clipboard_label">Лог сбоя плагина Akul4</string>
     <string name="psafe_size_mb">%.1f МБ</string>
     <string name="ppreview_size_mb">%.1f МБ</string>
     <string name="ppreview_size_kb">%.1f КБ</string>
     <string name="ppreview_size_bytes">%1$d Б</string>
     <string name="ble_plugin_modes">Плагины</string>
     <string name="advertise_empty_presets">Вы пока не добавили ни одного устройства.</string>
-    <string name="app_name">Dolphy</string>
+    <string name="app_name">Akul4</string>
     <string name="nav_modules">Функции</string>
     <string name="settings_personalisation">Персонализация</string>
     <string name="settings_functions_menu_view">Вид меню функций</string>
@@ -194,7 +188,7 @@
     <string name="hid_blueducky_info_title">BlueDucky</string>
     <string name="hid_blueducky_info_body">Выполняет тихое подключение к устройствам через уязвимость Blue Ducky (CVE-2023-45866) — HID-соединение без окон PIN-кода и подтверждения pairing.\n\nРаботает на уязвимых целях:\n• Android 4.2.2 – Android 13 (до патчей Bluetooth security bulletins 2023/2024)\n• Linux BlueZ (непропатченные стеки)\n• Часть iOS/macOS в ранних ревизиях\n\nНа Android 14+ и свежих OEM-патчах хост может требовать подтверждение или отклонять unauthenticated HID. «Подключить» — обычный путь с диалогами; «Тихо подключиться» — silent Just Works + auto-confirm pairing.</string>
     <string name="audio_whisper_pair">WhisperPair</string>
-    <string name="audio_dolphy_pair">DolphyPair</string>
+    <string name="audio_dolphy_pair">Akul4Pair</string>
     <string name="audio_hijack_starting">Запуск перехвата…</string>
     <string name="audio_hijack_ok">Перехват: %1$s</string>
     <string name="audio_hijack_fail">Перехват не удался: %1$s</string>
@@ -479,7 +473,7 @@
     <string name="nfc_section_link">Ссылка в метке</string>
     <string name="nfc_section_main">Основная информация</string>
     <string name="nfc_section_ndef">NDEF</string>
-    <string name="nfc_set_default_payment">Выберите Dolphy приложением оплаты по умолчанию.</string>
+    <string name="nfc_set_default_payment">Выберите Akul4 приложением оплаты по умолчанию.</string>
     <string name="nfc_show_hex">Показать HEX</string>
     <string name="nfc_tag_label_unknown">метки</string>
     <string name="nfc_tag_not_found">Метка не найдена</string>
@@ -517,7 +511,7 @@
     <string name="nfc_write_type_wifi_desc">Подключение по SSID и паролю (текстовая запись)</string>
     <string name="nfc_yes">Да</string>
     <string name="ok">OK</string>
-    <string name="onboarding_in_dolphy">в Dolphy!</string>
+    <string name="onboarding_in_dolphy">в Akul4!</string>
     <string name="onboarding_next">Далее</string>
     <string name="onboarding_tagline">Универсальный пульт\nдистанционного управления</string>
     <string name="onboarding_welcome">Добро пожаловать</string>
@@ -571,7 +565,7 @@
     <string name="retry">Повторить</string>
     <string name="save">Сохранить</string>
     <string name="scan">Скан</string>
-    <string name="settings_about_footer">Dolphy (%1$s)\nНекоторые ресурсы и код основаны на прошивке Flipper Zero.\nCopyright © Flipper Devices.\nЛицензия GNU GPL.</string>
+    <string name="settings_about_footer">Akul4 (%1$s)\nНекоторые ресурсы и код основаны на прошивке Flipper Zero.\nCopyright © Flipper Devices.\nЛицензия GNU GPL.</string>
     <string name="settings_accent_color">Акцентный цвет</string>
     <string name="settings_cyclic_dolphin_animation">Цикличная анимация</string>
     <string name="settings_security">Безопасность</string>
@@ -599,7 +593,7 @@
     <string name="smarttv_cast_title">SmartTV Cast</string>
     <string name="spam_status_current">Сейчас: %s</string>
     <string name="spam_status_empty">Сейчас: —</string>
-    <string name="splash_app_name">Dolphy</string>
+    <string name="splash_app_name">Akul4</string>
     <string name="start">Старт</string>
     <string name="stop">Стоп</string>
     <string name="success">Успешно</string>
@@ -776,7 +770,6 @@
     <string name="nrf_scanner_error">Ошибка подключения</string>
     <string name="nrf_scanner_success">Успешно подключено</string>
 
-
     <string name="qr_tools">QR инструменты</string>
     <string name="qr_audio_spoofer">QR Audio Spoofer</string>
     <string name="other_qr_tools">QR инструменты</string>
@@ -785,7 +778,7 @@
     <string name="qr_audio_spoofer_title">QR Аудио Спуфер</string>
     <string name="qr_audio_spoofer_desc">Воспроизведение звуков через QR-код в локальной сети</string>
     <string name="audio_spoof_info_title">О Audio spoof</string>
-    <string name="audio_spoof_info_text">Функция запускает звуки на устройстве, открывшем локальную страницу Dolphy. Оба устройства должны находиться в одной Wi-Fi или локальной сети. Интернет, хостинги и внешние туннели не используются.</string>
+    <string name="audio_spoof_info_text">Функция запускает звуки на устройстве, открывшем локальную страницу Akul4. Оба устройства должны находиться в одной Wi-Fi или локальной сети. Интернет, хостинги и внешние туннели не используются.</string>
     <string name="qr_audio_spoofer_help">Подключите устройства к одной локальной сети, запустите сервер и откройте QR-код на другом устройстве. Ссылка недоступна из интернета.</string>
     <string name="qr_server_status">Статус сервера:</string>
     <string name="qr_server_running">Запущен</string>
@@ -819,7 +812,6 @@
     <string name="nfc_prompt_enable">Пожалуйста, включите NFC в настройках</string>
     <string name="nfc_open_settings">Настройки</string>
 
-
     <string name="other_serial">Serial Terminal</string>
     <string name="other_serial_desc">UART-мост через USB-OTG или встроенные порты (требуется Root)</string>
 
@@ -834,7 +826,6 @@
     <string name="serial_connected_to">Подключено к %s</string>
     <string name="serial_error_config">Ошибка настройки порта</string>
 
-
     <string name="other_bad_usb">BAD USB</string>
     <string name="other_bad_usb_desc">Ducky script · USB HID gadget (root)</string>
     <string name="bad_usb_script_hint">Введите DuckyScript…</string>
@@ -844,7 +835,6 @@
     <string name="bad_usb_root_denied">Требуются root права</string>
     <string name="root_required_title">Root права не найдены</string>
     <string name="root_required_message">Для функции нужны Root права</string>
-
 
     <string name="nfc_trolls">NFC Tags</string>
     <string name="nfc_troll_description">Библиотека простых NFC меток с ссылками</string>
@@ -887,7 +877,7 @@
     <string name="lan_mitm_root_warn">Root недоступен. ARP-спуф и сниффер требуют su — сначала получи root на этом устройстве.</string>
     <string name="lan_mitm_all_start">Открыть портал всем в сети</string>
     <string name="lan_mitm_all_stop">Остановить</string>
-    <string name="lan_mitm_all_desc">Broadcast ARP-спуф без выбора целей: у всех устройств в сети при следующем запросе откроется страница «Hacked by Dolphy». Android, Windows и iOS получат системное окно «Вход в сеть».</string>
+    <string name="lan_mitm_all_desc">Broadcast ARP-спуф без выбора целей: у всех устройств в сети при следующем запросе откроется страница «Hacked by Akul4». Android, Windows и iOS получат системное окно «Вход в сеть».</string>
     <string name="lan_mitm_active">Перехват активен</string>
     <string name="lan_mitm_log">Перехват</string>
     <string name="lan_mitm_log_empty">Ждём трафик устройств сети…</string>
@@ -954,12 +944,11 @@
     <string name="lan_scanner_log_audit_wps">Проверка статуса WPS...</string>
     <string name="lan_scanner_log_audit_warn_wps">ВНИМАНИЕ: WPS V1 включен</string>
     <string name="brand_unknown">Неизвестно</string>
-    <string name="welcome_dialog_title">Добро пожаловать в Dolphy</string>
-    <string name="welcome_dialog_text">Ваш Dolphy получил уровень 1 !\n\nDolphy - бесплатное Андроид-приложение для мобильного пентестинга, не требующее Root-прав. Советуем подписаться на Telegram-канал разработчика, чтобы не пропустить обновления!</string>
+    <string name="welcome_dialog_title">Добро пожаловать в Akul4</string>
+    <string name="welcome_dialog_text">Ваш Akul4 получил уровень 1 !\n\nAkul4 - бесплатное Андроид-приложение для мобильного пентестинга, не требующее Root-прав. Советуем подписаться на Telegram-канал разработчика, чтобы не пропустить обновления!</string>
     <string name="welcome_dialog_btn_tg">Подписаться на TG</string>
     <string name="welcome_dialog_btn_support">Поддержать</string>
     <string name="welcome_dialog_btn_ok">Понятно</string>
-
 
     <string name="qr_generator_title">Генератор QR кодов</string>
     <string name="qr_generator_desc">Создавайте и сохраняйте свои QR коды</string>
@@ -968,10 +957,6 @@
     <string name="qr_new_qr">Новый QR код</string>
     <string name="qr_name_label">Название</string>
     <string name="qr_link_or_text">Ссылка или текст</string>
-
-
-    <string name="other_dolphy_chat_desc">Чат по BLE с другими пользователями Dolphy</string>
-
 
     <string name="wifi_brute_force_passwords">Пароли для Brute-Force</string>
     <string name="wifi_brute_force_desc">Включите группы паролей для подбора. Порядок групп = порядок перебора.</string>
@@ -983,7 +968,6 @@
     <string name="wifi_testing">Тестируем: %s</string>
     <string name="wifi_stress_test">Стресс-тест сети (UDP Flood)</string>
     <string name="wifi_password_brute">Подбор паролей по базе</string>
-
 
     <string name="audio_scanner_tab_scanner">Сканер</string>
     <string name="audio_scanner_tab_recordings">Записи</string>
@@ -1014,7 +998,7 @@
     <string name="wifi_print_printer_info">Принтер</string>
     <string name="wifi_print_reading">Читаем возможности принтера…</string>
     <string name="wifi_print_document">Документ</string>
-    <string name="wifi_print_document_desc">Поддерживаются PDF, JPEG, PNG и WebP. При необходимости Dolphy преобразует файл в PWG Raster.</string>
+    <string name="wifi_print_document_desc">Поддерживаются PDF, JPEG, PNG и WebP. При необходимости Akul4 преобразует файл в PWG Raster.</string>
     <string name="wifi_print_choose_file">Выбрать файл</string>
     <string name="wifi_print_change_file">Выбрать другой файл</string>
     <string name="wifi_print_settings">Настройки печати</string>
@@ -1045,7 +1029,7 @@
 
     <!-- Plugins -->
     <string name="plugin_manager_title">Плагины</string>
-    <string name="plugin_manager_card_title">Python-плагины Dolphy</string>
+    <string name="plugin_manager_card_title">Python-плагины Akul4</string>
     <string name="plugin_manager_card_body">Один текстовый файл .dolphyplugin: собственные экраны, Bluetooth, Wi-Fi, NFC, IR, USB, Root, Shizuku, Shell и прямой доступ к Android API.</string>
     <string name="plugin_manager_pick_file">Выбрать файл</string>
     <string name="plugin_manager_about">Подробнее</string>
@@ -1056,8 +1040,8 @@
     <string name="plugin_manager_error">Ошибка: %1$s</string>
     <string name="plugin_about_title">О плагинах</string>
     <string name="plugin_about_guide_title">Руководство автора</string>
-    <string name="plugin_about_guide_body">Плагин — один текстовый Python-файл .dolphyplugin. Импорт: Настройки → Общие → Плагины → Выбрать файл.\n\nПлагин может создавать экраны Material 3 Expressive, добавлять модули, работать с Bluetooth, Wi-Fi, NFC, IR, USB, файлами, сетью, Root, Shizuku и Shell, импортировать Java-классы Android и обращаться к внутренним API Dolphy.</string>
-    <string name="plugin_preview_title">Плагин Dolphy</string>
+    <string name="plugin_about_guide_body">Плагин — один текстовый Python-файл .dolphyplugin. Импорт: Настройки → Общие → Плагины → Выбрать файл.\n\nПлагин может создавать экраны Material 3 Expressive, добавлять модули, работать с Bluetooth, Wi-Fi, NFC, IR, USB, файлами, сетью, Root, Shizuku и Shell, импортировать Java-классы Android и обращаться к внутренним API Akul4.</string>
+    <string name="plugin_preview_title">Плагин Akul4</string>
     <string name="plugin_preview_install">Установить</string>
     <string name="plugin_preview_update">Обновить</string>
     <string name="plugin_preview_installed">Установлен</string>
@@ -1068,7 +1052,7 @@
     <string name="plugin_preview_file">Файл</string>
     <string name="plugin_preview_size">Размер</string>
     <string name="plugin_preview_security">Полный доступ</string>
-    <string name="plugin_preview_security_body">Плагин выполняется внутри Dolphy и может использовать разрешения приложения, Android API, Bluetooth, Wi-Fi, USB, Root и Shizuku. Устанавливайте только файлы от разработчиков, которым доверяете.</string>
+    <string name="plugin_preview_security_body">Плагин выполняется внутри Akul4 и может использовать разрешения приложения, Android API, Bluetooth, Wi-Fi, USB, Root и Shizuku. Устанавливайте только файлы от разработчиков, которым доверяете.</string>
     <string name="plugin_preview_no_description">Разработчик не добавил описание.</string>
     <string name="plugin_preview_invalid">Не удалось открыть плагин</string>
     <string name="plugin_preview_install_success">Плагин установлен</string>
@@ -1101,8 +1085,8 @@
     <string name="plugin_download_deny">Запретить</string>
     <string name="plugin_download_unknown_size">размер неизвестен</string>
     <string name="plugin_documentation_site">Документация на сайте</string>
-    <string name="plugin_open_with_hint">Откройте файл плагина через «Открыть с помощью» и выберите Dolphy для установки</string>
-    <string name="plugin_system_warning_title">Система плагинов Dolphy 2.5</string>
+    <string name="plugin_open_with_hint">Откройте файл плагина через «Открыть с помощью» и выберите Akul4 для установки</string>
+    <string name="plugin_system_warning_title">Система плагинов Akul4 2.5</string>
     <string name="plugin_system_warning_text">В новой версии разработана мощная система плагинов с широкой свободой действий. Цена этой свободы и обширных возможностей — безопасность. Пожалуйста, устанавливайте плагины только из доверенных источников и проверяйте их на наличие вредоносного кода. Разработчик не несёт ответственности за ущерб, нанесённый вредоносным кодом в пользовательском плагине.</string>
     <string name="plugin_system_warning_countdown">OK (%1$d)</string>
     <string name="plugin_preview_permissions">Возможности и доступ</string>
@@ -1121,21 +1105,6 @@
     <string name="plugin_capability_shell">Команды оболочки</string>
     <string name="plugin_capability_hooks">Изменение экранов и логики</string>
 
-    <!-- ScooterHack -->
-    <string name="scooter_hack_title">ScooterHack</string>
-    <string name="scooter_hack_card_desc">Управление электросамокатами по BLE. Не для арендованных самокатов, их ПО не поддерживается.</string>
-    <string name="scooter_scan_start">Сканировать самокаты</string>
-    <string name="scooter_scan_stop">Остановить скан</string>
-    <string name="scooter_scan_hint"> </string>
-    <string name="scooter_scanning">Поиск самокатов…</string>
-    <string name="scooter_empty">Самокаты не найдены. Запустите скан рядом с устройством.</string>
-    <string name="scooter_connect">Подключить</string>
-    <string name="scooter_disconnect">Отключить</string>
-    <string name="scooter_sound">Звук</string>
-    <string name="scooter_lock">Замок</string>
-    <string name="scooter_unlock">Открыть</string>
-    <string name="scooter_perm_denied">Нужны разрешения Bluetooth и геолокации</string>
-
     <!-- Dolphin Animations Customization -->
     <string name="customize_animations_title">Настроить анимации</string>
     <string name="customize_animations_reset">Сброс</string>
@@ -1152,21 +1121,6 @@
     <string name="bluetooth_permission_required">Разрешите доступ к Bluetooth для этого раздела.</string>
     <string name="bluetooth_enable_first">Включите Bluetooth и повторите попытку.</string>
     <string name="bluetooth_scan_failed">Поиск не запустился. Проверьте Bluetooth, разрешения и геолокацию.</string>
-    <string name="chat_advertising_failed">Не удалось сделать чат доступным для других устройств.</string>
-    <string name="chat_start_failed">Не удалось запустить чат. Проверьте Bluetooth и поддержку BLE-передачи.</string>
-    <string name="chat_no_recipients">Рядом нет пользователей Dolphy. Откройте чат на втором устройстве.</string>
-    <string name="chat_send_not_ready">Чат ещё не готов — проверьте Bluetooth и имя, затем попробуйте снова</string>
-    <string name="chat_message_too_long">Сообщение слишком длинное. Сократите его.</string>
-    <string name="chat_change_name">Имя в чате</string>
-    <string name="chat_save_name">Сохранить</string>
-    <string name="chat_message_hint">Введите сообщение</string>
-    <string name="chat_send_message">Отправить</string>
-    <string name="chat_peers">Пользователей рядом: %d</string>
-    <string name="chat_privacy_notice">Общий чат поблизости. Шифрование сообщений не предусмотрено; история хранится до закрытия приложения.</string>
-    <string name="chat_delivery_pending">Отправка…</string>
-    <string name="chat_delivery_sent">Доставлено всем найденным пользователям</string>
-    <string name="chat_delivery_failed">Не доставлено хотя бы одному пользователю</string>
-    <string name="chat_retry">Повторить</string>
     <string name="print_invalid_address">Некорректный адрес принтера</string>
     <string name="print_accepted">Принтер принял задание%s</string>
     <string name="print_certificate_error">Сертификат принтера не доверенный</string>
@@ -1333,7 +1287,7 @@
     <string name="nrf_last_seen">Последний сигнал</string>
     <string name="nrf_last_seen_now">только что</string>
     <string name="nrf_last_seen_seconds">%1$d с назад</string>
-    <string name="nrf_last_seen_minutes">%1$d мин назад</string>
+    <tring name="nrf_last_seen_minutes">%1$d мин назад</string>
     <string name="nrf_last_seen_hours">%1$d ч назад</string>
     <string name="nrf_scans">Появлений: %1$d</string>
     <string name="nrf_tx_power">Мощность передачи</string>
@@ -1345,4 +1299,4 @@
     <string name="nrf_signal_very_weak">Очень слабый</string>
     <string name="nrf_bluetooth_off_title">Bluetooth выключен</string>
     <string name="nrf_bluetooth_off_message">Включите Bluetooth, чтобы находить устройства рядом</string>
-</resources>
+</resources> 
