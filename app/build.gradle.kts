@@ -1,130 +1,186 @@
-package com.droid.akul4
+import java.util.jar.Manifest
+import java.util.jar.Attributes
+import java.util.jar.JarOutputStream
 
-import android.content.Intent
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.Nfc
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavController
-import com.droid.akul4.hid.HidKeyboardActivity
-import com.droid.akul4.plugin.PluginIcons
-import com.droid.akul4.plugin.PluginRegistry
-import com.droid.akul4.plugin.model.OtherSections
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.chaquopy)
+}
 
-// Добавляем WIFI прямо сюда, чтобы не создавать новый файл
-const val WIFI_SECTION = "wifi"
+android {
+    namespace = "com.droid.akul4"
+    compileSdk = 36
 
-data class FunctionDestination(
-    val icon: ImageVector,
-    val title: String,
-    val description: String,
-    val route: String,
-    val section: String,
-    val requiresRoot: Boolean = false,
-    val isPlugin: Boolean = false,
-    val pluginId: String = "",
-    val screenId: String = "",
-)
+    defaultConfig {
+        // ИЗМЕНЕНО: Теперь приложение будет ставиться отдельно от Dolphy
+        applicationId = "com.droid.akul4"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 27
+        versionName = "2.7"
 
-@Composable
-fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>> {
-    val revision by PluginRegistry.revision.collectAsState()
-    val pluginCards by PluginRegistry.otherCards.collectAsState()
-    val bySection = androidx.compose.runtime.remember(revision, pluginCards) { PluginRegistry.otherBySection() }
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-    val irFlipperTitle = stringResource(R.string.ir_flipper_remotes)
-    val irFlipperDesc = stringResource(R.string.other_ir_flipper_desc)
-    val irStormTitle = stringResource(R.string.ir_storm)
-    val irStormDesc = stringResource(R.string.other_ir_storm_desc)
-    val irJammerTitle = stringResource(R.string.ir_jammer)
-    val irJammerDesc = stringResource(R.string.other_ir_jammer_desc)
-    val irUnivTitle = stringResource(R.string.ir_universal_remotes)
-    val irUnivDesc = stringResource(R.string.other_ir_universal_desc)
-    
-    val nrfDesc = stringResource(R.string.nrf_scanner_description)
-    val hidTitle = stringResource(R.string.other_hid)
-    val hidDesc = stringResource(R.string.other_hid_desc)
+        multiDexEnabled = true
 
-    val nfcTitle = stringResource(R.string.other_nfc)
-    val nfcDesc = stringResource(R.string.other_nfc_desc)
-    val qrTitle = stringResource(R.string.other_qr_tools)
-    val qrDesc = stringResource(R.string.other_qr_tools_desc)
-    
-    val lanTitle = stringResource(R.string.lan_tools_title)
-    val lanDesc = stringResource(R.string.lan_tools_subtitle)
+        ndk {
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+        }
+    }
 
-    return run {
-        fun plugins(section: String): List<FunctionDestination> {
-            return bySection[section].orEmpty().map { card ->
-                FunctionDestination(
-                    icon = PluginIcons.resolve(card.icon),
-                    title = card.title,
-                    description = card.description,
-                    route = "plugin/${card.pluginId}/${card.screenId}",
-                    section = section,
-                    isPlugin = true,
-                    pluginId = card.pluginId,
-                    screenId = card.screenId,
-                )
+    buildTypes {
+        debug {
+            isMinifyEnabled = false
+            isShrinkResources = false
+            isDebuggable = true
+        }
+        release {
+            isCrunchPngs = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isProfileable = false
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+
+            ndk {
+                debugSymbolLevel = "none"
             }
         }
+    }
 
-        val sections = mutableListOf<Pair<String, List<FunctionDestination>>>()
-        
-        // --- ИК РАЗДЕЛ ---
-        sections += OtherSections.INFRARED to listOf(
-            FunctionDestination(Icons.Default.Computer, irFlipperTitle, irFlipperDesc, "other/ir_flipper_home", OtherSections.INFRARED),
-            FunctionDestination(Icons.Default.Warning, irStormTitle, irStormDesc, "other/ir_storm", OtherSections.INFRARED),
-            FunctionDestination(Icons.Default.WifiTethering, irJammerTitle, irJammerDesc, "other/ir_jammer", OtherSections.INFRARED),
-            FunctionDestination(Icons.Default.Tv, irUnivTitle, irUnivDesc, "other/universal_remotes_home", OtherSections.INFRARED),
-        ) + plugins(OtherSections.INFRARED)
-        
-        val compactStyle = LocalContext.current
-            .getSharedPreferences("Akul4Prefs", android.content.Context.MODE_PRIVATE)
-            .getInt("app_style_mode", 0) == 1
-            
-        val bleSpamCards = if (compactStyle) listOf(
-            FunctionDestination(Icons.Default.Bolt, "BLE Spam", stringResource(R.string.catalog_ble_desc), "ble_spam_screen", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.Link, "Bond Spam", stringResource(R.string.catalog_bond_desc), "bond_spam_screen", OtherSections.BLUETOOTH),
-        ) else emptyList()
+    androidResources {
+        noCompress += "png"
+    }
+    lint {
+        checkReleaseBuilds = true
+        abortOnError = true
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+        isCoreLibraryDesugaringEnabled = true
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
 
-        // --- BLUETOOTH РАЗДЕЛ ---
-        sections += OtherSections.BLUETOOTH to (bleSpamCards + listOf(
-            FunctionDestination(Icons.Default.Bluetooth, "NRF Scanner", nrfDesc, "other/nrf_scanner", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.Keyboard, hidTitle, hidDesc, "hid", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.BluetoothDisabled, "Bluetooth Jammer", "L2CAP flood attack", "other/bluetooth_jammer", OtherSections.BLUETOOTH),
-        ) + plugins(OtherSections.BLUETOOTH))
-
-        // --- WI-FI РАЗДЕЛ ---
-        sections += WIFI_SECTION to listOf(
-            // Сюда потом добавим функции
-        ) + plugins(WIFI_SECTION)
-
-        // --- РАЗДЕЛ "ДРУГОЕ" ---
-        sections += OtherSections.OTHER to listOf(
-            FunctionDestination(Icons.Outlined.Nfc, nfcTitle, nfcDesc, "other/nfc_tools", OtherSections.OTHER),
-            FunctionDestination(Icons.Default.QrCodeScanner, qrTitle, qrDesc, "other/qr_tools", OtherSections.OTHER),
-            FunctionDestination(Icons.Default.Router, lanTitle, lanDesc, "other/lan_scanner", OtherSections.OTHER),
-        ) + plugins(OtherSections.OTHER)
-
-        val pluginSection = plugins(OtherSections.PLUGINS)
-        if (pluginSection.isNotEmpty()) sections += OtherSections.PLUGINS to pluginSection
-        bySection.keys.filter { !OtherSections.isBuiltin(it) }.sorted().forEach { section ->
-            sections += section to plugins(section)
+    packaging {
+        resources {
+            excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/INDEX.LIST"
+            excludes += "/META-INF/io.netty.versions.properties"
+            excludes += "/META-INF/services/reactor.blockhound.integration.BlockHoundIntegration"
+            excludes += "/META-INF/versions/9/OSGI-INF/MANIFEST.MF"
         }
-        sections.filter { it.second.isNotEmpty() }
+
+        jniLibs {
+            useLegacyPackaging = true
+        }
     }
 }
 
-fun openFunctionDestination(destination: FunctionDestination, navController: NavController, context: android.content.Context) {
-    if (destination.route == "hid") {
-        context.startActivity(Intent(context, HidKeyboardActivity::class.java))
-    } else {
-        navController.navigate(destination.route)
+chaquopy {
+    defaultConfig {
+        version = "3.11"
+        pyc {
+            src = false
+        }
     }
+}
+
+dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui)
+    implementation(libs.androidx.compose.ui.graphics)
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation("androidx.compose.material3:material3:1.5.0-alpha15")
+    implementation("com.google.android.material:material:1.13.0")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.4")
+    implementation("androidx.navigation:navigation-compose:2.7.7")
+    implementation("io.coil-kt:coil-compose:2.6.0")
+    implementation("androidx.compose.material:material-icons-extended:1.6.8")
+    implementation("androidx.datastore:datastore-preferences:1.1.1")
+    implementation("androidx.biometric:biometric:1.1.0")
+
+    implementation("no.nordicsemi.android:ble:2.7.2")
+    implementation("no.nordicsemi.android:ble-ktx:2.7.2")
+    implementation(libs.ktor.server.core)
+    implementation(libs.ktor.server.netty)
+    implementation(libs.ktor.server.websockets)
+    implementation(libs.ktor.server.content.negotiation)
+    implementation("io.ktor:ktor-server-cors:${libs.versions.ktor.get()}")
+    implementation(libs.ktor.serialization.kotlinx.json)
+    implementation(libs.zxing.core)
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
+
+    implementation("org.mozilla:rhino:1.7.15")
+    implementation("org.nanohttpd:nanohttpd:2.3.1")
+    implementation("com.hp.jipp:jipp-core:0.7.18")
+    implementation("com.hp.jipp:jipp-pdl:0.7.18")
+    implementation("androidx.media3:media3-exoplayer:1.3.1")
+    implementation("androidx.media3:media3-exoplayer-rtsp:1.3.1")
+    implementation("androidx.media3:media3-ui:1.3.1")
+    implementation("com.google.android.gms:play-services-cast-framework:22.3.1")
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    implementation(libs.kotlinx.datetime)
+    ksp(libs.androidx.room.compiler)
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+tasks.register("testClasses") {
+    dependsOn("compileDebugUnitTestJavaWithJavac")
+}
+
+// Keep the Windows test worker command below the platform's classpath limit.
+tasks.withType<Test>().configureEach {
+    doFirst {
+        val manifest = Manifest().apply {
+            mainAttributes[Attributes.Name.MANIFEST_VERSION] = "1.0"
+            mainAttributes[Attributes.Name.CLASS_PATH] =
+                classpath.files.joinToString(" ") { it.toURI().toASCIIString() }
+        }
+        val classpathJar = File(
+            System.getProperty("java.io.tmpdir"),
+            "akul4-${project.projectDir.absolutePath.hashCode()}-$name-classpath.jar"
+        )
+        JarOutputStream(classpathJar.outputStream(), manifest).use { }
+        classpath = files(classpathJar)
+    }
+}
+
+val flipperIrAssetsSrc = rootProject.file(
+    "flipperzero-firmware-dev/applications/main/infrared/resources/infrared/assets"
+)
+val flipperIrAssetsDst = project.file(
+    "src/main/assets/flipperzero-firmware-dev/applications/main/infrared/resources/infrared/assets"
+)
+
+val syncFlipperIrAssets = tasks.register<Copy>("syncFlipperIrAssets") {
+    from(flipperIrAssetsSrc)
+    into(flipperIrAssetsDst)
+    include("*.ir")
+}
+
+tasks.named("preBuild") {
+    dependsOn(syncFlipperIrAssets)
 }
