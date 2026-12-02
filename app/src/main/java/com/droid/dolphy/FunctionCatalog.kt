@@ -1,4 +1,4 @@
-package com.droid.dolphy
+package com.droid.akul4
 
 import android.content.Intent
 import androidx.compose.material.icons.Icons
@@ -11,10 +11,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
-import com.droid.dolphy.hid.HidKeyboardActivity
-import com.droid.dolphy.plugin.PluginIcons
-import com.droid.dolphy.plugin.PluginRegistry
-import com.droid.dolphy.plugin.model.OtherSections
+import com.droid.akul4.hid.HidKeyboardActivity
+import com.droid.akul4.plugin.PluginIcons
+import com.droid.akul4.plugin.PluginRegistry
+import com.droid.akul4.plugin.model.OtherSections
+
+// Добавляем WIFI прямо сюда, чтобы не создавать новый файл
+const val WIFI_SECTION = "wifi"
 
 data class FunctionDestination(
     val icon: ImageVector,
@@ -97,10 +100,10 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             FunctionDestination(Icons.Default.BluetoothDisabled, "Bluetooth Jammer", "L2CAP flood attack", "other/bluetooth_jammer", OtherSections.BLUETOOTH),
         ) + plugins(OtherSections.BLUETOOTH))
 
-        // --- WI-FI РАЗДЕЛ (пока пустой, функции добавим позже) ---
-        sections += OtherSections.WIFI to listOf(
-            // Сюда мы потом добавим сканер, DoS и т.д.
-        ) + plugins(OtherSections.WIFI)
+        // --- WI-FI РАЗДЕЛ ---
+        sections += WIFI_SECTION to listOf(
+            // Сюда потом добавим функции
+        ) + plugins(WIFI_SECTION)
 
         // --- РАЗДЕЛ "ДРУГОЕ" ---
         sections += OtherSections.OTHER to listOf(
