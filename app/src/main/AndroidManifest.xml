@@ -56,8 +56,7 @@
     <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false" />
     <uses-feature android:name="android.hardware.sensor.light" android:required="false" />
-    <uses-feature android:name="android.hardware.sensor.proximity" android:required="false" />
-    <uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.proximity" android:required="false" /><uses-feature android:name="android.hardware.sensor.stepcounter" android:required="false" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <uses-feature android:name="android.hardware.nfc.hce" android:required="false" />
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
@@ -134,10 +133,8 @@
                 <data android:mimeType="application/vnd.wfa.wsc" />
             </intent-filter>
 
-            <!-- Убрал привязку к .dolphyplugin, чтобы не было конфликтов с оригиналом -->
             <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
+                <action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="content" android:host="*" />
                 <data android:mimeType="*/*" />
@@ -197,7 +194,6 @@
             android:foregroundServiceType="dataSync"
             android:stopWithTask="false" />
 
-        <!-- Заменил com.droid.dolphy на com.akul4.app в action виджетов -->
         <receiver
             android:name=".BleSpamWidgetProvider"
             android:exported="true">
@@ -220,8 +216,7 @@
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="com.akul4.app.action.FLIPPER_WIDGET_UP" />
-                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_DOWN" />
-                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_LEFT" />
+                <action android:name="com.akul4.app.action.FLIPPER_WIDGET_DOWN" /><action android:name="com.akul4.app.action.FLIPPER_WIDGET_LEFT" />
                 <action android:name="com.akul4.app.action.FLIPPER_WIDGET_RIGHT" />
                 <action android:name="com.akul4.app.action.FLIPPER_WIDGET_OK" />
                 <action android:name="com.akul4.app.action.FLIPPER_WIDGET_BACK" />
