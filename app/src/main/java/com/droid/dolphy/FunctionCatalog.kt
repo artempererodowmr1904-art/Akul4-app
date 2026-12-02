@@ -45,10 +45,13 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
 
     val audioScanTitle = stringResource(R.string.audio_scanner_title)
     val audioScanDesc = stringResource(R.string.audio_scanner_desc)
+    
+    // Эти две переменные больше не используются для кнопок, но оставлены, чтобы не было ошибок, если они вызываются где-то еще
     val scooterTitle = stringResource(R.string.scooter_hack_title)
     val scooterDesc = stringResource(R.string.scooter_hack_card_desc)
+    val chatDesc = stringResource(R.string.other_dolphy_chat_desc) 
+
     val nrfDesc = stringResource(R.string.nrf_scanner_description)
-    val chatDesc = stringResource(R.string.other_dolphy_chat_desc)
     val hidTitle = stringResource(R.string.other_hid)
     val hidDesc = stringResource(R.string.other_hid_desc)
 
@@ -78,28 +81,37 @@ fun functionDestinationSections(): List<Pair<String, List<FunctionDestination>>>
             }
         }
 
-        val sections = mutableListOf<Pair<String, List<FunctionDestination>>>()
-        sections += OtherSections.INFRARED to listOf(
+        val sections = mutableListOf<Pair<String, List<FunctionDestination>>>()sections += OtherSections.INFRARED to listOf(
             FunctionDestination(Icons.Default.Computer, irFlipperTitle, irFlipperDesc, "other/ir_flipper_home", OtherSections.INFRARED),
             FunctionDestination(Icons.Default.Warning, irStormTitle, irStormDesc, "other/ir_storm", OtherSections.INFRARED),
             FunctionDestination(Icons.Default.WifiTethering, irJammerTitle, irJammerDesc, "other/ir_jammer", OtherSections.INFRARED),
             FunctionDestination(Icons.Default.Tv, irUnivTitle, irUnivDesc, "other/universal_remotes_home", OtherSections.INFRARED),
         ) + plugins(OtherSections.INFRARED)
+        
         val compactStyle = LocalContext.current
             .getSharedPreferences("DolphyPrefs", android.content.Context.MODE_PRIVATE)
             .getInt("app_style_mode", 0) == 1
+            
         val bleSpamCards = if (compactStyle) listOf(
             FunctionDestination(Icons.Default.Bolt, "BLE Spam", stringResource(R.string.catalog_ble_desc), "ble_spam_screen", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.Link, "Bond Spam", stringResource(R.string.catalog_bond_desc), "bond_spam_screen", OtherSections.BLUETOOTH),
         ) else emptyList()
+        
         sections += OtherSections.BLUETOOTH to (bleSpamCards + listOf(
             FunctionDestination(Icons.Default.BluetoothAudio, audioScanTitle, audioScanDesc, "other/audio_scanner", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.ElectricScooter, scooterTitle, scooterDesc, "other/scooter_hack", OtherSections.BLUETOOTH),
+            
+            // [УДАЛЕНО]: Кнопка ScooterHack (Самокаты)
+            // FunctionDestination(Icons.Default.ElectricScooter, scooterTitle, scooterDesc, "other/scooter_hack", OtherSections.BLUETOOTH),
+            
             FunctionDestination(Icons.Default.Bluetooth, "NRF Scanner", nrfDesc, "other/nrf_scanner", OtherSections.BLUETOOTH),
-            FunctionDestination(Icons.Default.Chat, "Dolphy Chat", chatDesc, "other/dolphy_chat_global", OtherSections.BLUETOOTH),
+            
+            // [УДАЛЕНО]: Кнопка Dolphy Chat (Чат)
+            // FunctionDestination(Icons.Default.Chat, "Dolphy Chat", chatDesc, "other/dolphy_chat_global", OtherSections.BLUETOOTH),
+            
             FunctionDestination(Icons.Default.Keyboard, hidTitle, hidDesc, "hid", OtherSections.BLUETOOTH),
             FunctionDestination(Icons.Default.BluetoothDisabled, "Bluetooth Jammer", "L2CAP flood attack", "other/bluetooth_jammer", OtherSections.BLUETOOTH),
         ) + plugins(OtherSections.BLUETOOTH))
+        
         sections += OtherSections.OTHER to listOf(
             FunctionDestination(Icons.Outlined.Nfc, nfcTitle, nfcDesc, "other/nfc_tools", OtherSections.OTHER),
             FunctionDestination(Icons.Default.QrCodeScanner, qrTitle, qrDesc, "other/qr_tools", OtherSections.OTHER),
