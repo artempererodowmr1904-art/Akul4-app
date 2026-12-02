@@ -13,7 +13,7 @@ plugins {
 }
 
 android {
-    namespace = "com.droid.dolphy"
+    namespace = "com.droid.akul4"
     compileSdk = 36
 
     defaultConfig {
