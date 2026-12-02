@@ -4,7 +4,7 @@
     <string name="chat_status_scanning">Scanning…</string>
     <string name="chat_status_offline">Offline</string>
     <string name="chat_empty_title">No messages yet</string>
-    <string name="chat_empty_hint">Say hello to a nearby Dolphy user — new messages will show up here.</string>
+    <string name="chat_empty_hint">Say hello to a nearby Akul4 user — new messages will show up here.</string>
     <!-- Plugin management screens -->
     <string name="pmanager_import_plugin">Import plugin</string>
     <string name="pmanager_plugin_store">Plugin Store</string>
@@ -24,15 +24,15 @@
     <string name="pabout_body_hook_modes">replace swaps the screen, overlay draws a free-form layer on top of it, top and bottom add a Material 3 panel, and fab adds a compact floating action. Route masks support *, e.g. ir_* or other/*.</string>
     <string name="pabout_section_state">State and settings</string>
     <string name="pabout_title_trusted">Trusted model</string>
-    <string name="pabout_body_trusted">A Python plugin runs inside the Dolphy process and can obtain app permissions, internal data, Root, and Shizuku. Only install code you have read or fully trust.</string>
-    <string name="psafe_clipboard_label">Dolphy plugin crash log</string>
+    <string name="pabout_body_trusted">A Python plugin runs inside the Akul4 process and can obtain app permissions, internal data, Root, and Shizuku. Only install code you have read or fully trust.</string>
+    <string name="psafe_clipboard_label">Akul4 plugin crash log</string>
     <string name="psafe_size_mb">%.1f MB</string>
     <string name="ppreview_size_mb">%.1f MB</string>
     <string name="ppreview_size_kb">%.1f KB</string>
     <string name="ppreview_size_bytes">%1$d B</string>
     <string name="ble_plugin_modes">Plugins</string>
 
-    <string name="app_name">Dolphy</string>
+    <string name="app_name">Akul4</string>
 
 
     <string name="nav_bluetooth">Bluetooth</string>
