@@ -1,10 +1,4 @@
 <resources>
-    <!-- Chat screen -->
-    <string name="chat_status_connected">Connected</string>
-    <string name="chat_status_scanning">Scanning…</string>
-    <string name="chat_status_offline">Offline</string>
-    <string name="chat_empty_title">No messages yet</string>
-    <string name="chat_empty_hint">Say hello to a nearby Akul4 user — new messages will show up here.</string>
     <!-- Plugin management screens -->
     <string name="pmanager_import_plugin">Import plugin</string>
     <string name="pmanager_plugin_store">Plugin Store</string>
@@ -33,7 +27,6 @@
     <string name="ble_plugin_modes">Plugins</string>
 
     <string name="app_name">Akul4</string>
-
 
     <string name="nav_bluetooth">Bluetooth</string>
     <string name="nav_modules">Functions</string>
@@ -70,7 +63,6 @@
     <string name="nav_other">Other</string>
     <string name="nav_settings">Settings</string>
 
-
     <string name="settings_title">Settings</string>
     <string name="settings_language">Language</string>
     <string name="settings_interface">Interface</string>
@@ -90,7 +82,6 @@
     <string name="settings_accent_color">Accent Color</string>
     <string name="settings_developer">Developer @oosthemes</string>
 
-
     <string name="passport_title">Passport</string>
     <string name="passport_stats">Passport: Statistics</string>
     <string name="passport_mood">Mood</string>
@@ -108,17 +99,14 @@
     <string name="passport_name_label">Name</string>
     <string name="passport_name_limit_hint">Up to 25 characters</string>
 
-
     <string name="mood_happy">Happy</string>
     <string name="mood_ok">Ok</string>
     <string name="mood_bad">Bad</string>
-
 
     <string name="ble_ios">iOS</string>
     <string name="ble_samsung">Samsung</string>
     <string name="ble_android">Android</string>
     <string name="ble_windows">Windows</string>
-
 
     <string name="ble_list_apple">New Apple Device List</string>
     <string name="ble_list_airtag">New Airtag List</string>
@@ -133,7 +121,6 @@
     <string name="ble_list_vivo_gamepad">Vivo Gamepad List</string>
     <string name="ble_list_normal">Normal List</string>
     <string name="ble_list_headphones">Headphones List</string>
-
 
     <string name="ble_add_device">Add Device</string>
     <string name="ble_edit_device">Edit Device</string>
@@ -150,13 +137,11 @@
     <string name="ble_edit">Edit</string>
     <string name="ble_delete">Delete</string>
 
-
     <string name="bluetooth_disabled">Bluetooth Disabled</string>
     <string name="bluetooth_disabled_message">Please enable Bluetooth to use spam features</string>
     <string name="bluetooth_enable">Enable</string>
     <string name="bluetooth_not_supported">Bluetooth not supported</string>
     <string name="got_it">Got it</string>
-
 
     <string name="bt_jammer_title">BT Jammer</string>
     <string name="bt_jammer_select_device">SELECT DEVICE</string>
@@ -189,7 +174,6 @@
     <string name="confirm">Confirm</string>
     <string name="close">Close</string>
 
-
     <string name="ir_tv_remotes">IR Remotes (TV)</string>
     <string name="ir_flipper_remotes">IR Remotes (Flipper)</string>
     <string name="ir_favorites">Favorites</string>
@@ -221,7 +205,6 @@
     <string name="ir_rename">Rename</string>
     <string name="ir_select_category">Select Category</string>
     <string name="ir_send_all">Send all jammer signals</string>
-
 
     <string name="ir_cat_standard">Standard Flipper Database</string>
     <string name="ir_cat_air_conditioners">Air Conditioners</string>
@@ -272,7 +255,6 @@
     <string name="ir_cat_banners">IR Banners</string>
     <string name="ir_cat_jammer">IR Jammer</string>
 
-
     <string name="hid_title">HID Keyboard</string>
     <string name="hid_service_notification_title">HID Keyboard</string>
     <string name="hid_service_notification_text">Bluetooth HID profile active</string>
@@ -306,7 +288,6 @@
     <string name="hid_shutdown">Shutdown</string>
     <string name="hid_delete_selected">Delete Selected</string>
 
-
     <string name="hid_not_connected">Not Connected</string>
     <string name="hid_connecting">Connecting...</string>
     <string name="hid_connected">Connected to %s</string>
@@ -337,7 +318,6 @@
     <string name="hid_reconnect_message">%s is paired but HID connection is not complete. Check HID profile in Bluetooth settings.</string>
     <string name="hid_long_connection_title">Slow Connection</string>
     <string name="hid_long_connection_message">Connection is taking more than 10 seconds. Restart Bluetooth and reopen HID Keyboard section.</string>
-
 
     <string name="nfc_tools">NFC Tools</string>
     <string name="nfc_tools_description">NFC tag tools</string>
@@ -438,7 +418,6 @@
     <string name="nfc_write_title">Write to tag</string>
     <string name="cd_nfc_success">Success</string>
 
-
     <string name="other_title">Additional Features</string>
     <string name="other_nfc">NFC Tools</string>
     <string name="other_nfc_desc">NFC tag tools</string>
@@ -469,7 +448,6 @@
     <string name="smarttv_cast_devices">Devices (%d)</string>
     <string name="smarttv_cast_no_devices">No devices found</string>
 
-
     <string name="whisperpair_title">WhisperPair</string>
     <string name="whisperpair_scanner">Device Scanner</string>
     <string name="whisperpair_paired">Paired Devices</string>
@@ -491,7 +469,6 @@
     <string name="whisperpair_about_title">About Whisper Pair</string>
     <string name="whisperpair_about_message">This feature is experimental and is still being tested. Share your experience in the @oosthemes channel chat on Telegram to help improve it.</string>
 
-
     <string name="us_radar">US Radar</string>
     <string name="us_ble_detector">BLE spam detector</string>
     <string name="us_mic_permission">US scanner requires microphone access.</string>
@@ -507,7 +484,6 @@
     <string name="us_scan_duration">Scanning will take ~6 seconds.</string>
     <string name="us_no_threats">No Flipper Zero, BLE spammers or Wi-Fi deauther devices detected</string>
     <string name="us_detected">Detected:</string>
-
 
     <string name="us_wifi_scanning">Scanning Wi‑Fi and DNS‑SD…</string>
     <string name="us_wifi_need_location">Wi‑Fi scanning requires location permission.</string>
@@ -535,7 +511,6 @@
     <string name="us_wifi_device_web">Web device / admin interface</string>
     <string name="us_wifi_device_network">Network device</string>
     <string name="us_wifi_device_other">Other device service</string>
-
 
     <string name="us_wifi_connect_admin_title">Network not connected</string>
     <string name="us_wifi_connect_admin_message">Please connect to \"%s\" in Wi‑Fi settings.</string>
@@ -575,7 +550,6 @@
     <string name="network_hub_log_target">Attack target: %1$s</string>
     <string name="network_hub_log_flood">FLOOD: sent %1$d packets</string>
 
-
     <string name="zero_settings">SETTINGS</string>
     <string name="zero_apps">APPS</string>
     <string name="zero_main_apps">MAIN APPS</string>
@@ -612,9 +586,7 @@
     <string name="zero_updater_firmware">Updater is only available in firmware</string>
     <string name="zero_u2f_not_supported">U2F is not supported in Android version</string>
 
-
     <string name="splash_app_name">Akul4</string>
-
 
     <string name="ble_smart_home">BLE Smart Home</string>
     <string name="ble_smart_light">Smart Light</string>
@@ -625,9 +597,7 @@
     <string name="ble_scan">Scan</string>
     <string name="ble_rescan">Rescan</string>
 
-
     <string name="ble_audio_test">Test</string>
-
 
     <string name="cd_spam">Spam</string>
     <string name="cd_other">Other</string>
@@ -798,7 +768,6 @@
     <string name="ir_jammer_sending_signals">Sending signals...</string>
     <string name="ir_jammer_send_done">Sending finished</string>
 
-
     <string name="qr_tools">QR Tools</string>
     <string name="qr_audio_spoofer">QR Audio Spoofer</string>
     <string name="other_qr_tools">QR Tools</string>
@@ -819,7 +788,6 @@
     <string name="qr_play_ios_msg">iOS Message</string>
     <string name="qr_play_android_msg">Android Message</string>
     <string name="qr_terminal_logs">Terminal logs</string>
-
 
     <string name="other_serial">Serial Terminal</string>
     <string name="other_serial_desc">UART bridge via USB-OTG or built-in ports (Root required)</string>
@@ -859,7 +827,6 @@
     <string name="printer_password_label">Printer Password</string>
     <string name="brand_unknown">Unknown</string>
 
-
     <string name="audio_scanner_title">BT-Audio Hijack</string>
     <string name="audio_scanner_desc">Search and test Bluetooth audio devices. Connect to speakers and headphones.</string>
 
@@ -877,7 +844,6 @@
     <string name="nfc_audio_spoofer">NFC Audio Spoof</string>
     <string name="nfc_audio_spoofer_desc">NFC tag emulation with website for remote audio control</string>
     <string name="audio_spoof_info_title">About Audio Spoof</string>
-
 
     <string name="bad_usb_title">Bad USB</string>
     <string name="bad_usb_script_hint">Enter DuckyScript…</string>
@@ -955,7 +921,6 @@
     <string name="welcome_dialog_btn_support">Support</string>
     <string name="welcome_dialog_btn_ok">Got it</string>
 
-
     <string name="qr_generator_title">QR Code Generator</string>
     <string name="qr_generator_desc">Create and save your QR codes</string>
     <string name="qr_generator_main_title">QR Generator</string>
@@ -964,12 +929,7 @@
     <string name="qr_name_label">Name</string>
     <string name="qr_link_or_text">Link or text</string>
 
-
     <string name="smarttv_cast_card_description">Stream video to TV via Chromecast, DIAL, DLNA and UPnP</string>
-
-
-    <string name="other_dolphy_chat_desc">BLE chat with other Akul4 users</string>
-
 
     <string name="wifi_brute_force_passwords">Passwords for Brute-Force</string>
     <string name="wifi_brute_force_desc">Enable password groups for brute-forcing. Order = processing order.</string>
@@ -981,7 +941,6 @@
     <string name="wifi_testing">Testing: %s</string>
     <string name="wifi_stress_test">Stress test (UDP Flood)</string>
     <string name="wifi_password_brute">Password brute force</string>
-
 
     <string name="audio_scanner_tab_scanner">Scanner</string>
     <string name="audio_scanner_tab_recordings">Recordings</string>
@@ -1099,7 +1058,7 @@
     <string name="plugin_download_deny">Deny</string>
     <string name="plugin_download_unknown_size">unknown size</string>
     <string name="plugin_documentation_site">Documentation website</string>
-    <string name="plugin_open_with_hint">Open the plugin file with “Open with” and select Dolphy to install it</string>
+    <string name="plugin_open_with_hint">Open the plugin file with “Open with” and select Akul4 to install it</string>
     <string name="plugin_system_warning_title">Akul4 2.5 plugin system</string>
     <string name="plugin_system_warning_text">This version introduces a powerful plugin system with broad freedom of action. The price of that freedom and extensive capability is security. Install plugins only from trusted sources and check them for malicious code. The developer is not responsible for damage caused by malicious code in a user plugin.</string>
     <string name="plugin_system_warning_countdown">OK (%1$d)</string>
@@ -1119,22 +1078,6 @@
     <string name="plugin_capability_shell">Shell commands</string>
     <string name="plugin_capability_hooks">Screen and logic modification</string>
 
-    <!-- ScooterHack -->
-    <string name="scooter_hack_title">ScooterHack</string>
-    <string name="scooter_hack_card_desc">Scan Xiaomi/Ninebot, lock/unlock, beep, battery</string>
-    <string name="scooter_scan_start">Scan scooters</string>
-    <string name="scooter_scan_stop">Stop scan</string>
-    <string name="scooter_scan_hint"> </string>
-    <string name="scooter_scanning">Searching scooters…</string>
-    <string name="scooter_empty">No scooters found. Start a scan near a device.</string>
-    <string name="scooter_connect">Connect</string>
-    <string name="scooter_disconnect">Disconnect</string>
-    <string name="scooter_sound">Sound</string>
-    <string name="scooter_lock">Lock</string>
-    <string name="scooter_unlock">Unlock</string>
-    <string name="scooter_perm_denied">Bluetooth and location permissions are required</string>
-
-    <!-- Dolphin Animations Customization -->
     <string name="customize_animations_title">Customize animations</string>
     <string name="customize_animations_reset">Reset</string>
     <string name="customize_animations_dialog_title">Set animation as permanent on home screen?</string>
@@ -1150,21 +1093,6 @@
     <string name="bluetooth_permission_required">Grant Bluetooth access for this section.</string>
     <string name="bluetooth_enable_first">Turn on Bluetooth and try again.</string>
     <string name="bluetooth_scan_failed">Discovery failed. Check Bluetooth, permissions and location services.</string>
-    <string name="chat_advertising_failed">Could not make this chat discoverable.</string>
-    <string name="chat_start_failed">Could not start chat. Check Bluetooth and BLE advertising support.</string>
-    <string name="chat_no_recipients">No Akul4 users nearby. Open chat on the other device.</string>
-    <string name="chat_send_not_ready">Chat is not ready yet — check Bluetooth and your name, then try again</string>
-    <string name="chat_message_too_long">The message is too long. Shorten it and try again.</string>
-    <string name="chat_change_name">Chat name</string>
-    <string name="chat_save_name">Save</string>
-    <string name="chat_message_hint">Type a message</string>
-    <string name="chat_send_message">Send</string>
-    <string name="chat_peers">Nearby users: %d</string>
-    <string name="chat_privacy_notice">A nearby group chat. Messages are not encrypted; history lasts until the app closes.</string>
-    <string name="chat_delivery_pending">Sending…</string>
-    <string name="chat_delivery_sent">Delivered to all discovered users</string>
-    <string name="chat_delivery_failed">Delivery failed for one or more users</string>
-    <string name="chat_retry">Retry</string>
     <string name="print_invalid_address">Invalid printer address</string>
     <string name="print_accepted">Printer accepted job%s</string>
     <string name="print_certificate_error">Printer certificate is not trusted</string>
